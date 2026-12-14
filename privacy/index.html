@@ -33,7 +33,7 @@
           <h2>On this page</h2>
           <ol>
             <li><a href="#photos">Photos and saved work</a></li>
-            <li><a href="#icloud">Optional iCloud sync</a></li>
+            <li><a href="#icloud">Libraries and iCloud sync</a></li>
             <li><a href="#focus">Focus and Screen Time</a></li>
             <li><a href="#visibility">Widgets and sharing</a></li>
             <li><a href="#purchases">Purchases and import limits</a></li>
@@ -51,31 +51,36 @@
             <p>The Gallery stores finished images, previews and details such as stitch count, colors, dimensions and completion time. If you add an inscription, it also saves your nickname, date preference and lettering style. You can edit or remove the inscription.</p>
           </section>
           <section id="icloud">
-            <h2>Optional iCloud sync</h2>
-            <p><strong>Gallery Sync is off by default.</strong> If you have Collector and turn it on, Apple’s iCloud syncs finished images, previews, artwork details, inscriptions and deletion records across your devices. Original photos, unfinished projects, focus history and Screen Time selections are excluded from Gallery Sync.</p>
-            <p>Turning off iCloud Gallery Sync in the app or losing Collector access pauses sync. Existing files stay on the device and in iCloud. If you left the switch on, sync can resume when you regain access.</p>
+            <h2>Libraries and iCloud sync</h2>
+            <p><strong>Each iCloud account has a separate library.</strong> Even when sync is off, StitchMemo checks for an iCloud identity token from iOS. The app stores the token and its matching library identifier on this device to find the right library and keep accounts separate. When no token is available, StitchMemo uses a separate local library.</p>
+            <p>Each library has its own studio progress, Gallery items and deletion records. Signing out of iCloud or switching accounts changes the active library and turns off sync. Your previous library stays on the device. Switch back to the original account to see your work. To resume syncing, turn iCloud Gallery Sync back on.</p>
+            <p><strong>iCloud Gallery Sync is off by default.</strong> If you have Collector and turn it on, iCloud syncs finished images, previews, artwork details, inscriptions and deletion records from the current account’s library across devices that use the same account and have sync enabled. The local library and other accounts’ libraries stay separate. Gallery Sync excludes original photos, unfinished projects, focus history and Screen Time selections.</p>
+            <p>Turning off sync or losing Collector access pauses sync and leaves existing files on your device and in iCloud. If you regain Collector access with the switch still on for the same account, sync can resume.</p>
             <p>Your <a href="https://support.apple.com/en-us/108770">device backup</a> and iCloud Photos have separate settings. They may include local app data or photos even when Gallery Sync is off.</p>
           </section>
           <section id="focus">
             <h2>Focus and Screen Time</h2>
             <p>Focus Loom keeps session times, completion status and stitch progress on the device to resume sessions and show your history. If you allow notifications, iOS can send a local reminder when a session ends.</p>
             <p><strong>App Shield Lock is optional.</strong> If you grant Screen Time access, iOS gives the app tokens representing the apps, categories and websites you select. StitchMemo stores these tokens locally and uses them to apply temporary restrictions during focus sessions. It does not log browsing history, attempts to open blocked items or time spent in other apps.</p>
+            <p>Focus history and shielding settings stay on this device when you switch iCloud accounts. Widget statistics may include time spent focusing in different libraries.</p>
             <p>You can focus without granting access. Turning off shielding keeps your selections for next time. To remove them, deselect the items in the picker. You can revoke Screen Time access in iOS Settings.</p>
           </section>
           <section id="visibility">
             <h2>Widgets and sharing</h2>
             <p>To keep the app and its extensions in step, they share artwork previews, work and session identifiers, timing, progress and preferences on this device. Widgets, Live Activities, the Dynamic Island and blocking screens may show your work or progress to anyone who can see the screen. Remove widgets or adjust Live Activities and notifications in iOS Settings to limit what appears.</p>
-            <p>When you save an image or video to Photos, StitchMemo asks only for permission to add items. When you share, you choose the recipient or service in the system share sheet. Check the export for names, dates or recognizable people before sending. The receiving service handles its copy under its own terms.</p>
+            <p>When you save artwork or wallpaper directly to Photos, StitchMemo asks only for permission to add items. Time-lapse videos and stickers are exported through the system share sheet. You choose the recipient or service when you share. The receiving service handles its copy under its own terms.</p>
+            <p><strong>The opening frames of a time-lapse video show the processed photo used to create the pattern.</strong> Preview the video or image before sending it and check for recognizable faces, nicknames, dates or anything else you want to keep private.</p>
           </section>
           <section id="purchases">
             <h2>Purchases and import limits</h2>
             <p>Apple handles payments. StitchMemo checks purchase and subscription status through StoreKit and caches access rights and expiration dates on your device. We do not receive your payment card details. Apple may provide the developer with sales and subscription reports. See <a href="https://www.apple.com/legal/privacy/en-ww/">Apple’s Privacy Policy</a>.</p>
-            <p>To apply the free import limit, the app stores an import count locally, including in the iOS Keychain. The count can survive deletion and reinstallation of the app.</p>
+            <p>To track your free import allowance, StitchMemo keeps a count of successful custom photo imports on this device, with a copy in the iOS Keychain. The same count covers camera and photo library imports, including those made while you have Collector. Switching iCloud accounts or losing Collector access does not reset it. The count may survive deletion and reinstallation of the app.</p>
           </section>
           <section id="deletion">
             <h2>Retention and deletion</h2>
-            <p><strong>Gallery.</strong> Finished pieces stay in the Gallery until you remove them. Deleting a piece removes its local gallery files. Once sync succeeds, the deletion carries over to iCloud and your other syncing devices. A record of the piece’s ID and deletion time remains to keep it from reappearing.</p>
-            <p><strong>Studio and device.</strong> Starting a new piece replaces the current work. Removing a gallery item does not clear the active project. Local focus history and preferences have no scheduled expiry. To remove local app data, delete the app from the device. Offloading it keeps documents and data.</p>
+            <p><strong>Gallery.</strong> Finished pieces stay in the Gallery until you remove them. Deleting a piece removes its Gallery files from the current library. That library keeps the piece’s ID and deletion time to prevent it from reappearing.</p>
+            <p>Deletions from the local library affect only this device. If you delete a piece from an iCloud account’s library, the next successful sync removes it from that account and its other syncing devices. This also applies to pieces you delete while sync is off. Other libraries are unaffected.</p>
+            <p><strong>Studio and device.</strong> Starting a new piece replaces the current work in that library’s studio. Removing a Gallery item does not clear the active project. Focus history, preferences and the links between identity tokens and libraries have no scheduled expiry. To remove the libraries and these records from your device, delete the app. Offloading it keeps documents and data.</p>
             <p><strong>Other copies.</strong> Deleting the app leaves cloud files, backups and exports in place. Manage those copies separately in iCloud, Photos or the service you chose. You can withdraw camera, photo and notification permissions in iOS Settings. Withdrawing permission stops future access but does not erase earlier work.</p>
           </section>
           <section id="support">
